@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ПрофиЛайн — Материалы для дизайнеров</title>
+  <meta name="description" content="ПрофиЛайн — поставщик материалов для дизайнеров и архитекторов. Каталог, услуги, портфолио, формы заявок." />
+  <style>
+    :root{
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --muted:#7a7f86;
+      --accent:#1b2b3a; /* deep navy */
+      --accent-2:#223447;
+      --radius:10px;
+      --shadow: 0 6px 18px rgba(18,24,33,0.06);
+      --gap:24px;
+      font-family: Inter, system-ui, -apple-system, Roboto, "Segoe UI", "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--accent);-webkit-font-smoothing:antialiased}
+
+    /* Header */
+    .topbar{background:#fff;border-bottom:1px solid #ececec}
+    .container{max-width:1180px;margin:0 auto;padding:20px}
+    .header{display:flex;align-items:center;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:600}
+    .logo .badge{width:44px;height:44px;background:var(--accent);color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav.nav{margin-left:30px;flex:1}
+    nav.nav a{margin-right:18px;color:var(--accent);text-decoration:none}
+    .contacts{display:flex;align-items:center;gap:12px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer}
+    .btn--ghost{background:transparent;border:1px solid #e6e9ec;color:var(--accent);}
+
+    /* Hero */
+    .hero{padding:60px 0;text-align:center}
+    .hero h1{font-size:40px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+
+    /* Services */
+    .services{padding:30px 0}
+    .services h2{text-align:center;font-size:32px;margin-bottom:10px}
+    .services p.lead{color:var(--muted);text-align:center;margin-bottom:30px}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .service-item{background:var(--card);padding:26px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .service-item h3{margin-top:8px}
+    .service-item p{color:var(--muted)}
+
+    /* Catalog - UPDATED */
+    .catalog{padding:30px 0}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .catalog-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform 0.3s ease, box-shadow 0.3s ease}
+    .catalog-item:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(18,24,33,0.1)}
+    .catalog-item-image{height:180px;background-size:cover;background-position:center;position:relative}
+    .catalog-item-content{padding:18px}
+    .catalog-item h3{margin:0 0 8px;font-size:18px}
+    .catalog-item p{margin:0;color:var(--muted);font-size:14px}
+    .catalog-item-actions{margin-top:12px;display:flex;justify-content:space-between;align-items:center}
+
+    /* Portfolio */
+    .portfolio{padding:30px 0}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project{background:linear-gradient(0deg,#fff,#f9fbfc);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);min-height:160px}
+
+    /* About / Footer */
+    .about{padding:30px 0}
+    .footer{padding:18px 0;text-align:center;color:var(--muted)}
+
+    /* Cards layout on screenshot style for services area */
+    .services-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .service-card{background:var(--card);padding:28px;border-radius:12px;box-shadow:var(--shadow);display:flex;gap:18px;align-items:flex-start}
+    .service-card .icon{width:56px;height:56px;border-radius:12px;background:#f2f6f8;display:flex;align-items:center;justify-content:center}
+    .service-card h4{margin:0 0 8px}
+
+    /* Product modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:30px;z-index:1000}
+    .modal.open{display:flex}
+    .modal .panel{background:#fff;border-radius:12px;max-width:900px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.2)}
+    .modal .panel .close{float:right;border:0;background:transparent;font-size:18px;cursor:pointer}
+
+    /* Product card inside modal */
+    .product{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .product img{width:100%;border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease}
+    .product img:hover{transform:scale(1.02)}
+    .tabs{margin-top:12px}
+    .tabs button{background:transparent;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .tabs button.active{background:#f2f6f8}
+    .tab-content{background:#fafbfc;padding:12px;border-radius:8px;margin-top:10px}
+
+    /* Forms */
+    form .row{display:flex;gap:12px}
+    form label{display:block;font-size:14px;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border:1px solid #e6e9ec;border-radius:8px}
+    textarea{min-height:100px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Gallery lightbox - UPDATED */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:1001;cursor:zoom-out}
+    .lightbox.open{display:flex}
+    .lightbox-content{position:relative;max-width:95vw;max-height:95vh;display:flex;align-items:center;justify-content:center}
+    .lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+    .lightbox-close{position:absolute;top:-40px;right:0;background:none;border:none;color:white;font-size:24px;cursor:pointer;padding:8px}
+    .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.2);border:none;color:white;font-size:24px;cursor:pointer;padding:12px;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center}
+    .lightbox-prev{left:20px}
+    .lightbox-next{right:20px}
+    .lightbox-counter{position:absolute;bottom:-40px;left:0;right:0;text-align:center;color:white;font-size:16px}
+
+    /* Image placeholders */
+    .img-placeholder{background:#f2f4f6;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center}
+    .img-placeholder.hero{height:400px}
+    .img-placeholder.about{height:300px}
+    .img-placeholder.product{height:300px;cursor:pointer}
+    .img-placeholder.product:hover{background:#e8ecef}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .services-grid{grid-template-columns:1fr}
+      .catalog-grid{grid-template-columns:repeat(2,1fr)}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+      .product{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .catalog-grid{grid-template-columns:1fr}
+      .portfolio-grid{grid-template-columns:1fr}
+      nav.nav{display:none}
+      .header{justify-content:space-between}
+      .lightbox-nav{width:40px;height:40px;font-size:20px}
+      .lightbox-prev{left:10px}
+      .lightbox-next{right:10px}
+    }
+    /* New hero and about styling */
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px 0}
+    .hero-text h1{font-size:42px;font-weight:700;margin:0 0 14px}
+    .hero-actions{display:flex;gap:12px;margin-top:20px}
+    .hero-img img{width:100%;border-radius:14px;box-shadow:var(--shadow);cursor:zoom-in}
+    .hero-img img:hover{transform:scale(1.01);transition:transform 0.2s ease}
+
+    .about-block{padding:40px 0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .about-img img{width:100%;border-radius:14px;box-shadow:var(--shadow);cursor:zoom-in}
+    .about-img img:hover{transform:scale(1.01);transition:transform 0.2s ease}
+    .about-list{color:var(--accent);padding-left:20px;margin-top:10px}
+    .about-list li{margin-bottom:6px}
+
+    @media(max-width:900px){
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+    }
+
+    /* Page navigation */
+    .page{display:none}
+    .page.active{display:block}
+    .breadcrumb{font-size:14px;color:var(--muted);margin-bottom:20px}
+    .breadcrumb a{color:var(--accent);text-decoration:none}
+    .breadcrumb span{margin:0 8px}
+
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container header">
+      <div class="logo">
+        <div class="badge">PL</div>
+        <div>
+          <div style="font-weight:700">ПрофиЛайн</div>
+          <div style="font-size:12px;color:var(--muted)">Материалы для дизайнеров</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#" data-page="home">Главная</a>
+        <a href="#" data-page="catalog">Каталог</a>
+        <a href="#" data-page="services">Услуги</a>
+        <a href="#" data-page="portfolio">Портфолио</a>
+        <a href="#" data-page="designers">Для дизайнеров</a>
+        <a href="#" data-page="about">О компании</a>
+      </nav>
+      <div class="contacts">
+        <div style="text-align:right;font-size:14px">
+          <div>+7 (495) 123-45-67</div>
+          <div style="font-size:12px;color:var(--muted)">info@profiline.ru</div>
+        </div>
+        <button class="btn" id="open-kp">Получить КП</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Home Page -->
+    <section id="home" class="page active">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1>Премиальные материалы<br>для дизайнеров</h1>
+          <p class="muted">Эксклюзивные декоративные материалы от мировых производителей. Индивидуальный подход, быстрая доставка, профессиональная поддержка.</p>
+          <div class="hero-actions">
+            <button class="btn" data-page="catalog">Смотреть каталог</button>
+            <button class="btn btn--ghost" data-page="designers">Для дизайнеров</button>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="images/hero.jpg" alt="Шоурум ПрофиЛайн" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onclick="openLightbox(this.src)" />
+          <div class="img-placeholder hero" style="display:none" onclick="openLightbox('')">
+            <div>Изображение шоурума<br>Разместите файл hero.jpg в папке images<br>Нажмите для просмотра</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h2 style="text-align:center;margin-bottom:32px">О компании</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <h3>ООО «ПрофиЛайн»</h3>
+            <p class="muted">Надёжный партнер для архитекторов и дизайнеров интерьеров. Мы предлагаем широкий ассортимент декоративных покрытий, панелей, текстур и натуральных материалов.</p>
+            <ul class="about-list">
+              <li>Индивидуальный подбор материалов</li>
+              <li>Образцы материалов. 3D-визуализация</li>
+              <li>Техническая поддержка</li>
+              <li>Быстрая доставка по всей России и СНГ</li>
+            </ul>
+            <button class="btn btn--ghost" style="margin-top:10px" data-page="about">Подробнее о компании</button>
+          </div>
+          <div class="about-img">
+            <img src="images/about.jpg" alt="О компании" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" onclick="openLightbox(this.src)" />
+            <div class="img-placeholder about" style="display:none" onclick="openLightbox('')">
+              <div>Изображение о компании<br>Разместите файл about.jpg в папке images<br>Нажмите для просмотра</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Page -->
+    <section id="catalog" class="page">
+      <div class="breadcrumb">
+        <a href="#" data-page="home">Главная</a> <span>/</span> Каталог
+      </div>
+      <h2>Каталог продукции</h2>
+      <p class="muted">Выберите категорию — откроется список товаров с карточками и подробной информацией.</p>
+
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- Categories will be rendered here by JS -->
+      </div>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="page">
+      <div class="breadcrumb">
+        <a href="#" data-page="home">Главная</a> <span>/</span> Услуги
+      </div>
+      <h2>Услуги для дизайнеров</h2>
+      <p class="lead muted">Полный набор услуг — подбор материалов, выезд специалиста, 3D-визуализация и консьерж-сервис.</p>
+
+      <div class="services-cards">
+        <div class="service-card">
+          <div class="icon">🎨</div>
+          <div>
+            <h4>Подбор материалов по ТЗ</h4>
+            <p class="muted">Наши специалисты помогут подобрать идеальные материалы для вашего проекта на основе технического задания, бюджета и эстетики.</p>
+            <div style="margin-top:12px"><button class="btn btn--ghost" onclick="openOrder('Подбор материалов по ТЗ')">Заказать услугу</button></div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">📍</div>
+          <div>
+            <h4>Выезд специалиста на объект</h4>
+            <p class="muted">Организуем выезд нашего эксперта для оценки условий, замеров и консультации по применению материалов.</p>
+            <div style="margin-top:12px"><button class="btn btn--ghost" onclick="openOrder('Выезд специалиста на объект')">Заказать услугу</button></div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">🧊</div>
+          <div>
+            <h4>3D-визуализация с нашими материалами</h4>
+            <p class="muted">Создадим фотореалистичную 3D-визуализацию вашего проекта с использованием материалов из каталога.</p>
+            <div style="margin-top:12px"><button class="btn btn--ghost" onclick="openOrder('3D-визуализация')">Заказать услугу</button></div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="icon">⭐</div>
+          <div>
+            <h4>Консьерж-сервис для дизайнеров</h4>
+            <p class="muted">Персональный менеджер, приоритетная обработка заказов и помощь в подборе образцов.</p>
+            <div style="margin-top:12px"><button class="btn btn--ghost" onclick="openOrder('Консьерж-сервис')">Заказать услугу</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Page -->
+    <section id="portfolio" class="page">
+      <div class="breadcrumb">
+        <a href="#" data-page="home">Главная</a> <span>/</span> Портфолио
+      </div>
+      <h2>Портфолио / Реализованные проекты</h2>
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Projects rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Designers Page -->
+    <section id="designers" class="page">
+      <div class="breadcrumb">
+        <a href="#" data-page="home">Главная</a> <span>/</span> Для дизайнеров
+      </div>
+      <h2>Для дизайнеров — сотрудничество</h2>
+      <p class="muted">Преимущества партнёрства: специальные условия, образцы материалов, персональная поддержка и приоритетные сроки.</p>
+      <div style="margin-top:12px"><button class="btn" onclick="openPartnerForm()">Оформить партнёрство</button></div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+      <div class="breadcrumb">
+        <a href="#" data-page="home">Главная</a> <span>/</span> О компании
+      </div>
+      <h2>О компании</h2>
+      <p class="muted">ООО «ПрофиЛайн» — поставщик качественных материалов для дизайнеров и архитекторов с фокусом на премиальные решения и высокий сервис.</p>
+      
+      <div class="about-grid" style="margin-top:40px">
+        <div>
+          <h3>Наша миссия</h3>
+          <p class="muted">Мы помогаем дизайнерам и архитекторам создавать уникальные интерьеры, предоставляя лучшие материалы и профессиональную поддержку на каждом этапе проекта.</p>
+          
+          <h3 style="margin-top:30px">Наши ценности</h3>
+          <ul class="about-list">
+            <li>Качество и надежность</li>
+            <li>Индивидуальный подход к каждому клиенту</li>
+            <li>Профессионализм и экспертиза</li>
+            <li>Инновации и современные решения</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <p class="muted">
+            <strong>Адрес:</strong> Москва, ул. Проектная, 12<br>
+            <strong>Телефон:</strong> +7 (495) 123-45-67<br>
+            <strong>Email:</strong> info@profiline.ru<br>
+            <strong>Режим работы:</strong> Пн-Пт 9:00-18:00
+          </p>
+          
+          <h3 style="margin-top:30px">Сертификаты</h3>
+          <p class="muted">Все наши материалы имеют необходимые сертификаты качества и соответствуют российским и международным стандартам.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="muted">© 2025 ПрофиЛайн — все права защищены</p>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal" id="modalOrder" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <button class="close" onclick="closeModal('modalOrder')">✕</button>
+      <h3 id="orderTitle">Заказать услугу</h3>
+      <form id="orderForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label>Ваше имя</label>
+            <input name="name" required />
+          </div>
+          <div>
+            <label>Компания / Студия</label>
+            <input name="company" />
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Email *</label>
+          <input type="email" name="email" required />
+        </div>
+        <div style="margin-top:12px">
+          <label>Телефон</label>
+          <input name="phone" />
+        </div>
+        <div style="margin-top:12px">
+          <label>Комментарий к заказу</label>
+          <textarea name="comment" placeholder="Например: ссылка на проект или спецификация"></textarea>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:12px;align-items:center">
+          <div>
+            <label id="captchaLabel"></label>
+            <input name="captcha" required style="width:120px" />
+          </div>
+          <div style="font-size:13px;color:var(--muted)">
+            <input type="checkbox" name="consent" required /> Я даю согласие на обработку персональных данных
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" type="submit">Отправить</button>
+          <button type="button" class="btn btn--ghost" onclick="closeModal('modalOrder')">Отмена</button>
+        </div>
+        <div id="orderResult" style="margin-top:12px" class="muted"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- KP modal -->
+  <div class="modal" id="modalKP">
+    <div class="panel">
+      <button class="close" onclick="closeModal('modalKP')">✕</button>
+      <h3>Запросить коммерческое предложение</h3>
+      <form id="kpForm">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div>
+            <label>Ваше имя</label>
+            <input name="name" required />
+          </div>
+          <div>
+            <label>Название компании</label>
+            <input name="company" />
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Email *</label>
+          <input type="email" name="email" required />
+        </div>
+        <div style="margin-top:12px">
+          <label>Текст запроса</label>
+          <textarea name="text"></textarea>
+        </div>
+        <div style="margin-top:12px"><input type="checkbox" name="consent" required /> Я даю согласие на обработку персональных данных</div>
+        <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" type="submit">Отправить</button><button type="button" class="btn btn--ghost" onclick="closeModal('modalKP')">Отмена</button></div>
+        <div id="kpResult" class="muted" style="margin-top:12px"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product modal for individual product -->
+  <div class="modal" id="modalProduct">
+    <div class="panel" role="dialog" aria-modal="true">
+      <button class="close" onclick="closeModal('modalProduct')">✕</button>
+      <div id="productContent"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox - UPDATED -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+      <img id="lightboxImg" src="" alt="">
+      <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+  </div>
+
+  <script>
+    /* Sample data from ТЗ */
+    const categories = [
+      {
+        id:1,
+        title:'Стеновые панели',
+        img:'images/categories/wall-panels.jpg',
+        description:'Современные стеновые панели различных текстур и цветов'
+      },
+      {
+        id:2,
+        title:'Плитка и керамогранит',
+        img:'images/categories/tiles.jpg',
+        description:'Керамическая плитка и керамогранит для пола и стен'
+      },
+      {
+        id:3,
+        title:'Декоративные покрытия',
+        img:'images/categories/decorative-coatings.jpg',
+        description:'Декоративные штукатурки, краски и другие покрытия'
+      },
+      {
+        id:4,
+        title:'Натуральный камень',
+        img:'images/categories/natural-stone.jpg',
+        description:'Мрамор, гранит, оникс и другие виды натурального камня'
+      },
+      {
+        id:5,
+        title:'Ламинат и паркет',
+        img:'images/categories/laminate.jpg',
+        description:'Ламинат, паркетная доска и инженерная доска'
+      },
+      {
+        id:6,
+        title:'Сантехника',
+        img:'images/categories/plumbing.jpg',
+        description:'Раковины, смесители, ванны и душевые кабины'
+      }
+    ];
+
+    const products = [
+      {
+        id: 101,
+        cat: 1,
+        title: 'Панель Lux',
+        sku: 'PL-001',
+        brand: 'Profi',
+        short: 'Материал: МДФ, бренд Profi, Италия',
+        desc: 'Фотореалистичное описание применения панелей в интерьерах.',
+        img: 'images/products/pl-001-panel-lux.jpg',
+        gallery: [
+          'images/products/pl-001-panel-lux.jpg',
+          'images/products/pl-001-panel-lux-detail.jpg',
+          'images/products/pl-001-panel-lux-installation.jpg'
+        ],
+        specs: {
+          'Размер': '2400x1200 мм',
+          'Вес': '18 кг/м2', 
+          'Материал': 'МДФ',
+          'Цвет': 'Белый'
+        }
+      },
+      {
+        id: 102,
+        cat: 2,
+        title: 'Керамогранит Marble',
+        sku: 'TG-045',
+        brand: 'Luxuria',
+        short: 'Керамогранит под мрамор, 60x60 см',
+        desc: 'Премиальный керамогранит с текстурой натурального мрамора.',
+        img: 'images/products/tg-045-tile-marble.jpg',
+        gallery: [
+          'images/products/tg-045-tile-marble.jpg',
+          'images/products/tg-045-tile-marble-pattern.jpg'
+        ],
+        specs: {
+          'Размер': '600x600 мм',
+          'Вес': '28 кг/м2', 
+          'Материал': 'Керамогранит',
+          'Поверхность': 'Полированная'
+        }
+      },
+      {
+        id: 103,
+        cat: 3,
+        title: 'Декоративная штукатурка Veneto',
+        sku: 'DS-012',
+        brand: 'ArtDeco',
+        short: 'Венецианская штукатурка, эффект мрамора',
+        desc: 'Элитная венецианская штукатурка с эффектом полированного мрамора.',
+        img: 'images/products/ds-012-veneto.jpg',
+        gallery: [
+          'images/products/ds-012-veneto.jpg',
+          'images/products/ds-012-veneto-application.jpg'
+        ],
+        specs: {
+          'Расход': '0.8-1.2 кг/м2',
+          'Время высыхания': '24 часа', 
+          'Основа': 'Акриловая',
+          'Эффект': 'Мрамор'
+        }
+      }
+    ];
+
+    const projects = [
+      {
+        id:1,
+        title:'Проект: Квартира в центре',
+        author:'Дизайн Студия A',
+        img:'images/portfolio/project-1-main.jpg',
+        gallery:[
+          'images/portfolio/project-1-1.jpg',
+          'images/portfolio/project-1-2.jpg',
+          'images/portfolio/project-1-3.jpg'
+        ]
+      },
+      {
+        id:2,
+        title:'Проект: Кафе на Невском',
+        author:'Бюро B',
+        img:'images/portfolio/project-2-main.jpg',
+        gallery:[
+          'images/portfolio/project-2-1.jpg',
+          'images/portfolio/project-2-2.jpg'
+        ]
+      }
+    ];
+
+    // Lightbox state
+    let currentLightboxImages = [];
+    let currentLightboxIndex = 0;
+
+    // Enhanced lightbox functions
+    function openLightbox(src, images = null, index = 0) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightboxImg');
+      
+      if (images) {
+        currentLightboxImages = images;
+        currentLightboxIndex = index;
+        img.src = currentLightboxImages[currentLightboxIndex] || '';
+        updateLightboxCounter();
+      } else {
+        currentLightboxImages = [src];
+        currentLightboxIndex = 0;
+        img.src = src || '';
+        document.getElementById('lightboxCounter').style.display = 'none';
+      }
+      
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function navigateLightbox(direction) {
+      if (currentLightboxImages.length <= 1) return;
+      
+      currentLightboxIndex += direction;
+      
+      if (currentLightboxIndex < 0) {
+        currentLightboxIndex = currentLightboxImages.length - 1;
+      } else if (currentLightboxIndex >= currentLightboxImages.length) {
+        currentLightboxIndex = 0;
+      }
+      
+      const img = document.getElementById('lightboxImg');
+      img.src = currentLightboxImages[currentLightboxIndex];
+      updateLightboxCounter();
+    }
+
+    function updateLightboxCounter() {
+      const counter = document.getElementById('lightboxCounter');
+      if (currentLightboxImages.length > 1) {
+        counter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxImages.length}`;
+        counter.style.display = 'block';
+      } else {
+        counter.style.display = 'none';
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = 'auto';
+      currentLightboxImages = [];
+      currentLightboxIndex = 0;
+    }
+
+    // Page navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+      
+      // Update URL without reloading page
+      history.pushState({page: pageId}, '', `#${pageId}`);
+    }
+
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', function(event) {
+      const pageId = event.state ? event.state.page : 'home';
+      showPage(pageId);
+    });
+
+    // Initialize page navigation
+    document.addEventListener('DOMContentLoaded', function() {
+      // Set up navigation links
+      document.querySelectorAll('a[data-page]').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          showPage(this.getAttribute('data-page'));
+        });
+      });
+      
+      // Set up button navigation
+      document.querySelectorAll('button[data-page]').forEach(button => {
+        button.addEventListener('click', function() {
+          showPage(this.getAttribute('data-page'));
+        });
+      });
+      
+      // Check initial URL hash
+      const initialPage = window.location.hash ? window.location.hash.substring(1) : 'home';
+      showPage(initialPage);
+      
+      // Initialize catalog and portfolio
+      renderCatalog();
+      renderPortfolio();
+
+      // Add keyboard navigation for lightbox
+      document.addEventListener('keydown', function(e) {
+        const lightbox = document.getElementById('lightbox');
+        if (lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') navigateLightbox(-1);
+          if (e.key === 'ArrowRight') navigateLightbox(1);
+        }
+      });
+    });
+
+    // Render catalog with images
+    function renderCatalog() {
+      const catalogGrid = document.getElementById('catalogGrid');
+      catalogGrid.innerHTML = '';
+      
+      // Render categories with images
+      categories.forEach(cat => {
+        const el = document.createElement('div');
+        el.className = 'catalog-item';
+        el.innerHTML = `
+          <div class="catalog-item-image" 
+               style="background-image: url('${cat.img}')"
+               onclick="openLightbox('${cat.img}')">
+            <div class="img-placeholder" style="display:none; height:100%; align-items:center; justify-content:center; background:#f2f4f6; color:var(--muted); font-size:14px; text-align:center">
+              <div>Изображение категории<br>Разместите файл ${cat.img.split('/').pop()}<br>в папке images/categories</div>
+            </div>
+          </div>
+          <div class="catalog-item-content">
+            <h3>${cat.title}</h3>
+            <p>${cat.description}</p>
+            <div class="catalog-item-actions">
+              <button class="btn" onclick="openCategory(${cat.id})">Смотреть товары</button>
+              <button class="btn btn--ghost" onclick="openLightbox('${cat.img}')">Увеличить</button>
+            </div>
+          </div>
+        `;
+        catalogGrid.appendChild(el);
+        
+        // Add error handling for category images
+        const img = new Image();
+        img.onerror = function() {
+          const placeholder = el.querySelector('.catalog-item-image .img-placeholder');
+          if (placeholder) placeholder.style.display = 'flex';
+        };
+        img.src = cat.img;
+      });
+      
+      // Add sample products with images
+      products.forEach(product => {
+        const sample = document.createElement('div');
+        sample.className = 'catalog-item';
+        sample.innerHTML = `
+          <div class="catalog-item-image" 
+               style="background-image: url('${product.img}')"
+               onclick="openLightbox('${product.img}', ${JSON.stringify(product.gallery || [product.img])}, 0)">
+            <div class="img-placeholder" style="display:none; height:100%; align-items:center; justify-content:center; background:#f2f4f6; color:var(--muted); font-size:14px; text-align:center">
+              <div>Изображение товара<br>Разместите файл ${product.img.split('/').pop()}<br>в папке images/products</div>
+            </div>
+          </div>
+          <div class="catalog-item-content">
+            <h3>${product.title}</h3>
+            <p>${product.short}</p>
+            <div class="catalog-item-actions">
+              <button class="btn" onclick="openProduct(${product.id})">Подробнее</button>
+              <button class="btn btn--ghost" onclick="openLightbox('${product.img}', ${JSON.stringify(product.gallery || [product.img])}, 0)">Фото</button>
+            </div>
+          </div>
+        `;
+        catalogGrid.appendChild(sample);
+        
+        // Add error handling for product images
+        const img = new Image();
+        img.onerror = function() {
+          const placeholder = sample.querySelector('.catalog-item-image .img-placeholder');
+          if (placeholder) placeholder.style.display = 'flex';
+        };
+        img.src = product.img;
+      });
+    }
+
+    // Render portfolio
+    function renderPortfolio() {
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      portfolioGrid.innerHTML = '';
+      
+      projects.forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'project';
+        el.innerHTML = `
+          <div style="font-weight:600">${p.title}</div>
+          <div class='muted' style='margin-top:6px'>${p.author}</div>
+          <div style='margin-top:12px'>
+            <button class='btn btn--ghost' onclick="openGallery(${p.id})">Открыть галерею</button>
+          </div>`;
+        portfolioGrid.appendChild(el);
+      });
+    }
+
+    // Open category -> show list of products
+    function openCategory(id){
+      const list = products.filter(p => p.cat === id);
+      if(list.length === 0){
+        alert('Товары в этой категории пока не добавлены.');
+        return;
+      }
+      
+      // Build product list modal with images
+      const content = document.getElementById('productContent');
+      content.innerHTML = `
+        <h3>${categories.find(c => c.id === id).title}</h3>
+        <p class="muted">${categories.find(c => c.id === id).description}</p>
+        <div style="margin-top:20px">
+          ${list.map(p => `
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;margin-top:8px;background:#fff; border:1px solid #e6e9ec">
+              <div style="width:110px;height:78px;background:#f2f4f6;border-radius:8px;background-image:url('${p.img}');background-size:cover;background-position:center"></div>
+              <div style="flex:1">
+                <strong>${p.title}</strong>
+                <div class="muted">${p.short}</div>
+              </div>
+              <div>
+                <button class="btn" onclick="openProduct(${p.id})">Подробнее</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      openModal('modalProduct');
+    }
+
+    // Open single product
+    function openProduct(id){
+      const p = products.find(x => x.id === id);
+      const content = document.getElementById('productContent');
+      
+      const imageHTML = p.img ? 
+        `<img src="${p.img}" alt="${p.title}" 
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" 
+              onclick="openLightbox('${p.img}', ${JSON.stringify(p.gallery || [p.img])}, 0)" />
+         <div class="img-placeholder product" style="display:none" onclick="openLightbox('')">
+           Изображение товара<br>Файл: ${p.img.split('/').pop()}<br>Нажмите для просмотра
+         </div>` :
+        `<div class="img-placeholder product" onclick="openLightbox('')">Изображение товара<br>Нажмите для просмотра</div>`;
+      
+      content.innerHTML = `<div class="product">
+        <div>${imageHTML}</div>
+        <div>
+          <h3>${p.title}</h3>
+          <div class='muted'>Артикул: ${p.sku} · Бренд: ${p.brand}</div>
+          <div class='tabs' aria-label='Product tabs'>
+            <button class='active' data-tab='desc' onclick='switchTab(event)'>Описание</button>
+            <button data-tab='spec' onclick='switchTab(event)'>Характеристики</button>
+          </div>
+          <div class='tab-content' id='tab-desc'>${p.desc}</div>
+          <div class='tab-content' id='tab-spec' style='display:none'>
+            <table style="width:100%">
+              ${Object.entries(p.specs).map(([k,v])=>`
+                <tr>
+                  <td style="padding:6px 8px;font-weight:600">${k}</td>
+                  <td style="padding:6px 8px">${v}</td>
+                </tr>
+              `).join('')}
+            </table>
+          </div>
+          <div style="margin-top:12px">
+            <button class='btn' onclick="openOrder('Запрос цены и образца — ${p.title}')">Запросить цену и образец</button>
+          </div>
+        </div>
+      </div>`;
+      openModal('modalProduct');
+    }
+
+    function switchTab(e){
+      const t = e.currentTarget.dataset.tab;
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      e.currentTarget.classList.add('active');
+      document.getElementById('tab-desc').style.display = t === 'desc' ? 'block' : 'none';
+      document.getElementById('tab-spec').style.display = t === 'spec' ? 'block' : 'none';
+    }
+
+    // Portfolio gallery
+    function openGallery(id){
+      const p = projects.find(x => x.id === id);
+      if(!p.gallery || p.gallery.length === 0){
+        alert('Галерея пока пуста');
+        return;
+      }
+      openLightbox(p.gallery[0], p.gallery, 0);
+    }
+
+    // Modal helpers
+    function openModal(id){
+      document.getElementById(id).classList.add('open');
+      document.getElementById(id).setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal(id){
+      document.getElementById(id).classList.remove('open');
+      document.getElementById(id).setAttribute('aria-hidden','true');
+      document.body.style.overflow = 'auto';
+    }
+
+    // Order form handling with simple captcha and mailto fallback
+    let currentCaptchaAnswer = null;
+    function makeCaptcha(){
+      const a = Math.floor(Math.random()*9)+1;
+      const b = Math.floor(Math.random()*9)+1;
+      currentCaptchaAnswer = a+b;
+      document.getElementById('captchaLabel').innerText = `Защитный код: ${a} + ${b} = ?`;
+    }
+    
+    document.getElementById('orderForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = new FormData(form);
+      if(parseInt(data.get('captcha'))!==currentCaptchaAnswer){
+        document.getElementById('orderResult').innerText='Неверный ответ на защитный код.';
+        return;
+      }
+      // Basic validation passed — simulate sending by mailto (fallback)
+      const body = `Заявка с сайта
+
+Имя: ${data.get('name')}
+Компания: ${data.get('company')}
+Email: ${data.get('email')}
+Телефон: ${data.get('phone')}
+Комментарий: ${data.get('comment')}`;
+      // Open mail client
+      window.location.href = 'mailto:info@profiline.ru?subject='+encodeURIComponent('Заявка с сайта')+'&body='+encodeURIComponent(body);
+      document.getElementById('orderResult').innerText = 'Открылся почтовый клиент. Если он не открылся — скопируйте текст и отправьте на info@profiline.ru';
+    });
+
+    // KP form
+    document.getElementById('kpForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const body = `Запрос КП
+
+Имя: ${data.get('name')}
+Компания: ${data.get('company')}
+Email: ${data.get('email')}
+Текст: ${data.get('text')}`;
+      window.location.href = 'mailto:info@profiline.ru?subject='+encodeURIComponent('Запрос КП')+'&body='+encodeURIComponent(body);
+      document.getElementById('kpResult').innerText = 'Открылся почтовый клиент для отправки запроса.';
+    });
+
+    // Open order modal with prefilled subject
+    function openOrder(subject){
+      openModal('modalOrder');
+      document.getElementById('orderTitle').innerText = subject || 'Заказать услугу';
+      document.getElementById('orderForm').reset();
+      makeCaptcha();
+      document.getElementById('orderResult').innerText='';
+    }
+
+    // Open KP modal
+    document.getElementById('open-kp').addEventListener('click',function(){
+      openModal('modalKP');
+      document.getElementById('kpForm').reset();
+      document.getElementById('kpResult').innerText='';
+    });
+
+    // Partner form (reuse kp modal)
+    function openPartnerForm(){
+      openModal('modalKP');
+      document.getElementById('kpForm').name.value = '';
+    }
+
+    // Initialize captcha on first open
+    document.getElementById('modalOrder').addEventListener('transitionstart',makeCaptcha);
+
+    // Accessibility: close modals with Esc
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){
+        document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+  </script>
+</body>
+</html>
